@@ -1,6 +1,6 @@
 # Spec Coding 工具包
 
-用 Codex 给已有 Git 仓库做需求开发和缺陷修复。从确认行为和验收条件开始，走到代码改动、Review、测试结果和 PR 草稿。
+在支持 Agent Skills 的编码工具中给已有 Git 仓库做需求开发和缺陷修复。从确认行为和验收条件开始，走到代码改动、Review、测试结果和 PR 草稿。
 
 **安装一套 Skill，各仓库维护自己的项目规则。** 测试命令、设计约束和 PR 要求来自当前项目。
 
@@ -15,23 +15,19 @@
 
 ## 快速开始
 
-### 1. 安装到 Codex
+### 1. 一句话安装
 
-在 macOS 或 Linux 上，把 `spec-coding-toolkit/` 放在便于长期保留的位置。在该目录下运行以下命令。
+把这句话发给你使用的 AI 编码工具。
 
-```bash
-toolkit_root="$(pwd -P)"
-mkdir -p ~/.agents/skills
-for skill_dir in "$toolkit_root"/skills/spec-*; do
-    ln -s "$skill_dir" ~/.agents/skills/
-done
+```text
+请读取 https://raw.githubusercontent.com/mayunaise/spec-coding-toolkit/main/INSTALL.md，并按我正在使用的编码工具安装整套 Spec Coding Skill。
 ```
 
-在 Codex 中输入 `$spec-` 或运行 `/skills` 查找入口。把工具包更新到同一路径时，已有链接会指向更新后的文件。[Codex Skill 安装与调用说明](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+安装指南也提供一条可在终端执行的 Git 安装命令。[安装指南](INSTALL.md)
 
 ### 2. 接入一个项目
 
-在 Codex 中打开要开发的 Git 仓库，发送下面这条请求。
+打开要开发的 Git 仓库，调用 `spec-init`。在 Codex 中可发送下面这条请求，在 Claude Code 中使用 `/spec-init`。
 
 ```text
 $spec-init 按当前仓库的开发约定接入 Spec Coding 工作流。
